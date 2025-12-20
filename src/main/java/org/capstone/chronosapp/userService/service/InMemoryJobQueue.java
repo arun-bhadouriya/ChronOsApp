@@ -1,6 +1,5 @@
 package org.capstone.chronosapp.userService.service;
 
-import org.capstone.chronosapp.userService.DTO.JobDTO;
 import org.capstone.chronosapp.userService.DTO.JobMessage;
 import org.springframework.stereotype.Component;
 

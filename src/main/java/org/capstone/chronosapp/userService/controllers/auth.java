@@ -1,6 +1,5 @@
 package org.capstone.chronosapp.userService.controllers;
 
-import org.apache.catalina.connector.Response;
 import org.capstone.chronosapp.userService.DTO.UserDTO;
 import org.capstone.chronosapp.userService.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
