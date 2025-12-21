@@ -18,6 +18,7 @@ public class JobMessage {
         this.jobId = jobId;
         this.runAt = runAt;
         this.command = command;
+        this.retryCount = retryCount;
     }
 
     public Long getJobId() {

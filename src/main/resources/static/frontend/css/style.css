@@ -1,0 +1,45 @@
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+}
+
+.card {
+    max-width: 300px;
+    margin: auto;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 0 10px #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+button {
+    padding: 8px 12px;
+    margin-top: 5px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+}
+
+table {
+    width: 100%;
+    background: white;
+    margin-top: 10px;
+}
+
+td, th {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.error {
+    color: red;
+}

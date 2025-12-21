@@ -1,6 +1,7 @@
 package org.capstone.chronosapp.userService.service;
 
 import org.capstone.chronosapp.userService.DTO.UserDTO;
+import org.capstone.chronosapp.userService.Exception.InvalidUserFoundException;
 import org.capstone.chronosapp.userService.config.JwtUtil;
 import org.capstone.chronosapp.userService.entities.User;
 import org.capstone.chronosapp.userService.entities.UserRole;
@@ -41,25 +42,26 @@ public class UserService {
         String token = UUID.randomUUID().toString();
         String tokenUrl = serverBaseUrl + "/auth/verify?token=" + token;
         System.out.println(tokenUrl);
-        VerificationToken verificationToken = new VerificationToken(token, user.getId(), LocalTime.now().plusHours(12));
+        VerificationToken verificationToken = new VerificationToken(token, user.getId(),
+                LocalTime.now().plusHours(12));
         verificationTokenRepository.save(verificationToken);
 
-        return "User registered successfully";
+        return token;
     }
 
-    public String login(String username, String password) {
+    public String login(String username, String password) throws InvalidUserFoundException{
         User user = userRepository.findByUsername(username);
 
         if(user == null) {
-            return "User not found.";
+            throw new InvalidUserFoundException( "User not found.");
         }
 
         if(!user.isVerified()) {
-            return "User not verified.";
+            throw new InvalidUserFoundException( "User not verified.");
         }
 
         if(!passwordEncoder.matches(password, user.getPassword())) {
-            return "Password is incorrect.";
+            throw new InvalidUserFoundException( "Password is incorrect.");
         }
 
         return JwtUtil.generateJwtToken(user);

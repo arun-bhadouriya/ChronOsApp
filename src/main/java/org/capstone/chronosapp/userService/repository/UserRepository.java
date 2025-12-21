@@ -13,4 +13,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     User findByUsername(String username);
 
     User getUsersById(Long id);
+
+    User findUserById(Long id);
 }

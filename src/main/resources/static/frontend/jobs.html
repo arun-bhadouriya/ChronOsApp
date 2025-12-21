@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Jobs</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+    <h2>My Jobs</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<section>
+    <h3>Create Job</h3>
+    <input id="name" placeholder="Job name">
+    <input id="command" placeholder="Command">
+    <input id="runAt" type="datetime-local">
+    <button onclick="createJob()">Create</button>
+</section>
+
+<section>
+    <h3>Jobs</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Run At</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="jobs"></tbody>
+    </table>
+</section>
+
+<script src="js/api.js"></script>
+<script src="js/jobs.js"></script>
+</body>
+</html>

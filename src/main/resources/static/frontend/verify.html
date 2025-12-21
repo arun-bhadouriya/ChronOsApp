@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chronos Auth</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2 id="title">Verify</h2>
+
+    <input id="token" placeholder="token">
+
+    <button onclick="submit()">Verify</button>
+
+    <p class="error" id="error"></p>
+
+    <p class="toggle">
+        <span id="toggleText">
+            No account?
+            <a onclick="toggle()">Signup</a>
+        </span>
+    </p>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
