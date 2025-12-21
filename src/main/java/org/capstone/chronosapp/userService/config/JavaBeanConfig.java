@@ -26,11 +26,14 @@ public class JavaBeanConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
+                .securityMatcher("/api/**") // IMPORTANT
                 .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/auth/**"   // login, register, verify
+                                "/api/auth/login",
+                                "/api/auth/register",
+                                "/api/auth/verify"  // login, register, verify
                         ).permitAll()
                         .anyRequest().authenticated()
                 )

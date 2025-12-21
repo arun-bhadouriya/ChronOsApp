@@ -21,11 +21,12 @@ public class JobController {
     @Autowired
     private JobsService jobsService;
 
-    @PreAuthorize("hasRole('ADMIN')")
+
     @GetMapping
     public ResponseEntity<Map<String, List<Job>>> getJobs(){
         return ResponseEntity.ok(Map.of("Jobs", jobsService.getAllJobs()));
     }
+
 
     @GetMapping("/{jobId}")
     public ResponseEntity<Job> getJobById(@PathVariable Long jobId) throws JobNotFoundException {
@@ -33,7 +34,6 @@ public class JobController {
         return ResponseEntity.status(HttpStatus.OK).body(job);
     }
 
-    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Job>> getJobsByUserId(@PathVariable Long userId) throws AccessDeniedException  {
         return ResponseEntity.ok(jobsService.getAllJobsByUserId(userId));

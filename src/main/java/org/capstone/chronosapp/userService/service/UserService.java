@@ -69,7 +69,7 @@ public class UserService {
 
     public String verify(String token) {
         VerificationToken verificationToken = verificationTokenRepository.findByToken(token);
-        if (verificationToken != null && verificationToken.getExpiryDate().isAfter(LocalTime.now())) {
+        if (verificationToken != null && verificationToken.getExpiryDate().isBefore(LocalTime.now())) {
             User user = userRepository.findById(verificationToken.getUserId()).orElse(null);
             if (user != null) {
                 user.setVerified(true);

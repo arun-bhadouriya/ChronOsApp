@@ -3,11 +3,14 @@ package org.capstone.chronosapp.userService.config;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.security.Keys;
 import org.capstone.chronosapp.userService.entities.User;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.security.Key;
 
+@Configuration
 public class JwtUtil {
     public static final Key JWT_KEY = Keys.secretKeyFor(io.jsonwebtoken.SignatureAlgorithm.HS512);
 
@@ -23,5 +26,29 @@ public class JwtUtil {
                 .signWith(JWT_KEY);
 
         return builder.compact();
+    }
+
+    public String extractUsername(String token) {
+        return io.jsonwebtoken.Jwts.parserBuilder()
+                .setSigningKey(JWT_KEY)
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .getSubject();
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+        String username = extractUsername(token);
+        return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
+    }
+
+    private boolean isTokenExpired(String token) {
+        java.util.Date expiration = io.jsonwebtoken.Jwts.parserBuilder()
+                .setSigningKey(JWT_KEY)
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .getExpiration();
+        return expiration.before(new java.util.Date());
     }
 }
