@@ -24,7 +24,7 @@ async function createJob() {
     const command = document.getElementById("command").value;
     const runAt = document.getElementById("runAt").value;
 
-    await apiRequest("/jobs", "POST", {
+    const res = await apiRequest("/jobs", "POST", {
         name,
         command,
         runOnce: true,
@@ -32,11 +32,12 @@ async function createJob() {
         description: "",
         userId: getUserIdFromToken()
     });
-
+    console.log(res);
     loadJobs();
 }
 
 async function deleteJob(id) {
+    console.log(id);
     await apiRequest(`/jobs/${id}`, "DELETE");
     loadJobs();
 }

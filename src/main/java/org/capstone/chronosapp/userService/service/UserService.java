@@ -1,6 +1,7 @@
 package org.capstone.chronosapp.userService.service;
 
 import org.capstone.chronosapp.userService.DTO.UserDTO;
+import org.capstone.chronosapp.userService.Exception.DuplicateUserException;
 import org.capstone.chronosapp.userService.Exception.InvalidUserFoundException;
 import org.capstone.chronosapp.userService.config.JwtUtil;
 import org.capstone.chronosapp.userService.entities.User;
@@ -31,10 +32,18 @@ public class UserService {
     @Autowired
     PasswordEncoder passwordEncoder;
 
-    public String register(UserDTO userDTO) {
+    public String register(UserDTO userDTO) throws DuplicateUserException {
+        User duplicateUser = userRepository.findByUsername(userDTO.getUsername());
+
+        if(duplicateUser != null) {
+            throw new DuplicateUserException("User already exists");
+        }
+
         User user = new User(userDTO.getUsername(),
                 passwordEncoder.encode(userDTO.getPassword()),
                 false, UserRole.USER);
+
+
 
         userRepository.save(user);
 

@@ -23,6 +23,7 @@ public class JwtUtil {
                 .setIssuedAt(new java.util.Date())
                 .setExpiration(new java.util.Date(System.currentTimeMillis() + JWT_EXPIRATION))
                 .claim("roles", "ROLE_" + user.getUserRole())
+                .claim("userId", user.getId())
                 .signWith(JWT_KEY);
 
         return builder.compact();
