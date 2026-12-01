@@ -1,6 +1,7 @@
 const API_BASE = "http://localhost:8081/api";
 
 function getToken() {
+    console.log("arun",localStorage.getItem("token")==null)
     return localStorage.getItem("token");
 }
 
@@ -31,6 +32,7 @@ async function apiRequest(url, method = "GET", body) {
         const msg = await response.text();
         throw new Error(msg || "Request failed");
     }
-
-    return response.json();
+    const data = await response.json();
+    console.log(data)
+    return data;
 }

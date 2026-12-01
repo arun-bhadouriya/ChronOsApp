@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Account</title>
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="card">
+        <h2>Verifying Account...</h2>
+        <p id="message">Please wait</p>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+    (async function verify() {
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+
+        if (!token) {
+            document.getElementById("message").innerText = "Invalid verification link";
+            return;
+        }
+
+        try {
+            await fetch(API_BASE + "/auth/verify?token=" + encodeURIComponent(token));
+            document.getElementById("message").innerText =
+                "✅ Account verified! You may now login.";
+        } catch {
+            document.getElementById("message").innerText =
+                "❌ Verification failed or expired.";
+        }
+    })();
+</script>
+</body>
+</html>

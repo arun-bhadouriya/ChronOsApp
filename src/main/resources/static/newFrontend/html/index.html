@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Chronos | Auth</title>
+    <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="card">
+
+        <h2 id="title">Create Account</h2>
+        <p id="subtitle">Join Chronos Scheduler 🚀</p>
+
+        <input id="username" placeholder="Username" />
+        <input id="password" type="password" placeholder="Password" />
+
+        <button onclick="submit()" id="actionBtn">Sign Up</button>
+
+        <p class="error" id="error"></p>
+        <p class="success" id="success"></p>
+
+        <div class="switch">
+      <span id="switchText">
+        Already have an account?
+        <a onclick="toggle()">Login</a>
+      </span>
+        </div>
+
+    </div>
+    <hr style="margin: 30px 0;"/>
+
+    <h3 style="text-align:center;">Verify Account</h3>
+
+    <input
+            id="verifyToken"
+            placeholder="Paste verification token here"
+    />
+
+    <button onclick="verifyToken()">Verify Account</button>
+
+    <p class="success" id="verifySuccess"></p>
+    <p class="error" id="verifyError"></p>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

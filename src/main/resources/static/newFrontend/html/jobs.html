@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Chronos | Job Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>⚡ Chronos</h2>
+        <p class="user" id="userInfo">Logged in</p>
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <header class="topbar">
+            <h1>Job Dashboard</h1>
+            <button class="primary" onclick="openModal()">+ Create Job</button>
+        </header>
+
+        <section class="jobs">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Run At</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="jobsTable"></tbody>
+            </table>
+        </section>
+    </main>
+
+</div>
+
+<!-- Create / Edit Modal -->
+<div class="modal hidden" id="jobModal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Create Job</h3>
+
+        <input id="jobName" placeholder="Job name" />
+        <input id="jobCommand" placeholder="Command" />
+        <input id="jobRunAt" type="datetime-local" />
+
+        <div class="actions">
+            <button onclick="saveJob()">Save</button>
+            <button class="cancel" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/jobs.js"></script>
+</body>
+</html>
